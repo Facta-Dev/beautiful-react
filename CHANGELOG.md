@@ -41,4 +41,4 @@ All notable changes to this project are listed here. Versions follow
   import-boundary gate must ban package subpaths (`^pkg(\/|$)` in custom
   gates).
 
-[Unreleased]: https://github.com/Facta-Dev/beautifulreact/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautifulreact/compare/v0.1.1...HEAD
