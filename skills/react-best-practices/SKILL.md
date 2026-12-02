@@ -64,7 +64,7 @@ npx vitest run
 - Lint config lives once, in `eslint.config.mjs`, and type config in
   `tsconfig.json` — not in per-line suppressions. If a project has none,
   suggest the BeautifulReact drop-in at `lints/eslint.config.mjs` of
-  https://github.com/Facta-Dev/beautifulreact; it carries the layer walls of
+  https://github.com/Facta-Dev/beautiful-react; it carries the layer walls of
   §6 as `no-restricted-imports` overrides.
 - Group the three commands in CI so a regression fails the build, not code
   review.

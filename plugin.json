@@ -7,8 +7,8 @@
     "name": "Facta-Dev",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulreact",
-  "repository": "https://github.com/Facta-Dev/beautifulreact",
+  "homepage": "https://github.com/Facta-Dev/beautiful-react",
+  "repository": "https://github.com/Facta-Dev/beautiful-react",
   "license": "MIT",
   "keywords": [
     "accessibility",
@@ -36,9 +36,9 @@
           "Review React code with cited rules",
           "Port UI code to React with the same behavior"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulreact",
-        "supportURL": "https://github.com/Facta-Dev/beautifulreact/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulreact/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-react",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-react/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-react/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this React feature and list what to fix first",
           "Port this Vue component to idiomatic React",

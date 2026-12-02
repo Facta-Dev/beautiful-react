@@ -1,4 +1,4 @@
-"""Shared helpers for the beautifulreact test suites."""
+"""Shared helpers for the beautiful-react test suites."""
 
 from __future__ import annotations
 

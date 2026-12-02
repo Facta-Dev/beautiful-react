@@ -2,7 +2,7 @@
   "schema_version": 3,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "beautifulreact — Runtime Lifecycle",
+    "title": "beautiful-react — Runtime Lifecycle",
     "quality_profile": "showcase",
     "output": "runtime-lifecycle.lifecycle.html"
   },

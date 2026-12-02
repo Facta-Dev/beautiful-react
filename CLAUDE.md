@@ -1,4 +1,4 @@
-# beautifulreact — agent instructions
+# beautiful-react — agent instructions
 
 <!-- model-routing:ollama -->
 ## Model routing (Claude Code + Ollama)

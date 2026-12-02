@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "beautifulreact — Modules & Walls",
+    "title": "beautiful-react — Modules & Walls",
     "quality_profile": "showcase",
     "output": "services-slices.architecture.html"
   },
