@@ -54,6 +54,25 @@ class BestPractices(unittest.TestCase):
         for module in ("react-dom", "react-native", "chrome", "@/sdk"):
             self.assertIn(module, body)
 
+    def test_covers_playbook_frontend_v2_sections(self):
+        body = bp_body()
+        for phrase in (
+            "Per-page i18n",
+            "Brand manifest, tokens, isotype",
+            "D3 lifecycle",
+            "Motion",
+            "Images and CLS",
+            "Pagination and URL sync",
+            "Accessible modals",
+            "Landing assets",
+            "Theme tokens",
+            "Landing scrim",
+            "SDK response validation",
+            "RBAC explicit matrix",
+            "Empty vs error vs skeleton",
+        ):
+            self.assertIn(phrase, body)
+
 
 class ReviewSkill(unittest.TestCase):
     def test_architecture_category_ranks_first_as_must_fix(self):
@@ -71,6 +90,21 @@ class ReviewSkill(unittest.TestCase):
         self.assertIn("flag the deletion itself, loudly", body)
         self.assertIn("eslint-disable", body)
         self.assertIn("@ts-expect-error", body)
+
+    def test_ranks_brand_and_v2_checks(self):
+        body = rv_body()
+        self.assertIn("Brand, data, motion and i18n", body)
+        self.assertIn("hardcoded brand color", body)
+
+    def test_ranks_declarative_chart_and_state_checks(self):
+        body = rv_body()
+        for phrase in (
+            "d3-selection",
+            "getComputedStyle",
+            'aria-current="page"',
+            "role=\"alert\"",
+        ):
+            self.assertIn(phrase, body)
 
 
 if __name__ == "__main__":

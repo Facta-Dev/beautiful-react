@@ -6,11 +6,13 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
     "jsx": "react-jsx",
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "d3-selection": ["./src/d3-selection.ts"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

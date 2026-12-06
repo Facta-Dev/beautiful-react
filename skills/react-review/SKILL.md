@@ -71,6 +71,32 @@ Name the violated rule and quote it. "This works, but it breaks the layer
 contract" is the finding; the fix is to move the logic to the layer that owns
 it.
 
+### Brand, data, motion and i18n (PLAYBOOK_FRONTEND v2)
+
+Ranked with the architecture walls: each of these is the thing the next
+feature copies.
+
+- A **hardcoded brand color or logo** in a View or component (hex/`rgb()`/`hsl()`
+  literal, an inline SVG mark, a hardcoded hex D3 palette). Fix: read colors
+  and the isotype from the brand manifest/tokens (PLAYBOOK_FRONTEND §2, §8).
+- A **D3 chart that mutates SVG imperatively (`d3-selection` / `d3-axis` /
+  `d3-transition`) or omits the `sr-only` data table** (PLAYBOOK_FRONTEND
+  §6.2, §7.3).
+- A **modal without focus trap, focus restore, `Escape`, or reduced-motion
+  respect** (PLAYBOOK_FRONTEND §6.4).
+- A **translations megafile** instead of per-page `{page}_{lang}.json`
+  (PLAYBOOK_FRONTEND §5).
+- **Pagination that does not sync URL `searchParams` or does not disable its
+  controls while fetching** (PLAYBOOK_FRONTEND §6.3).
+- An **image without reserved dimensions/aspect or with a wrong `alt`**
+  (PLAYBOOK_FRONTEND §6.1).
+- A **View that reads `getComputedStyle`** instead of measuring with a ref
+  (`getBoundingClientRect` / `ResizeObserver`) and styling from tokens.
+- A **pager without `aria-current="page"`** on the active chip (and without
+  Prev/Next disabled during fetch).
+- A **screen that collapses empty and error into one state**: error must render
+  `role="alert"` + a Retry action; empty is a distinct "no rows yet" message.
+
 ### Correctness and state
 
 - State mirrored from props with an effect; two copies of the same value.

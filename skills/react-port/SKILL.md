@@ -56,6 +56,9 @@ written, with the same observable behavior and the same tests proving it.
 | `ref` to a DOM node | `useRef` + the `ref` prop (React 19: ref-as-prop, no `forwardRef`) |
 | jQuery DOM mutation | React state + declarative rendering; a ref only for a non-React widget |
 | Global store singleton | a query layer for server state; context for dependency injection |
+| Hardcoded brand hex / inline logo | the brand manifest + `<BrandIsotype>`: colors and the mark come from tokens, never literals |
+| Chart library (Chart.js / Recharts / ECharts) | declarative d3-math: React renders the SVG; d3 for scales/shapes/ticks only; plus `ChartEmpty` + `sr-only` `ChartDataTable` |
+| jQuery image fade / swap | `<SmartImage>`: `<picture>` AVIF/WebP, reserved dimensions, fallback, decorative `alt=""` |
 
 ## 3. Framework-specific traps
 
@@ -120,6 +123,9 @@ written, with the same observable behavior and the same tests proving it.
 - [ ] The original tests pass, ported; new tests cover the React-specific
       behavior (effects, cleanup, races).
 - [ ] No `// @ts-ignore`, no `any` at the boundary, no silenced lint.
+- [ ] Brand colors and the logo/isotype come from the manifest, not literals.
+- [ ] Charts are declarative (React renders the SVG, d3 math only) and carry a data table + empty state.
+- [ ] Images reserve dimensions and use AVIF/WebP with a fallback; decorative art is `alt=""`.
 - [ ] `PORTING.md` lists every deliberate difference.
 
 ## 5. What not to do

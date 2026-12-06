@@ -17,6 +17,9 @@ TypeScript:
 - **`react-port`** ports Vue, Svelte, Angular, jQuery, vanilla JavaScript, or
   class components to React 19 with the same behavior, porting the original
   tests first so you can prove the two match.
+- **`landing-assets`** turns a brand config and a page manifest into the art a
+  landing needs - backgrounds, card key-art, icons, SVG diagrams, AVIF, OG
+  images - and wires it through a manifest instead of hardcoded paths.
 - **`lints/`** is a drop-in ESLint 9 flat config whose layer walls, hooks
   rules, and accessibility rules run in CI.
 
@@ -107,8 +110,9 @@ python3 scripts/package-openai-plugin.py --out beautiful-react.zip
 
 ### Any agent
 
-Copy `skills/react-best-practices`, `skills/react-review`, and
-`skills/react-port` into your agent's skills directory. Each skill is a
+Copy `skills/react-best-practices`, `skills/react-review`,
+`skills/react-port`, and `skills/landing-assets` into your agent's skills
+directory. Each skill is a
 `SKILL.md` plus a `references/` digest; no runtime, no network.
 
 ## A worked example
@@ -247,6 +251,26 @@ README, to the frontend architecture reference and to the lint config. Two roles
 adapted for a browser client — there is no client-side outbox and no client-side database,
 so the async path is the query cache and the data path is browser storage plus HTTP.
 
+## Landing assets
+
+`scripts/landing/` is a hand-run pipeline that produces the art a landing
+needs from `landings.toml`: full-bleed backgrounds, card key-art, transparent
+icons, SVG diagrams, AVIF sidecars, Open Graph cards and the favicon ladder.
+The brand lives in one `[brand]` block, every output carries a `-vN` version,
+and the app consumes a generated `manifest.json` instead of path strings.
+
+```bash
+python3 scripts/landing/landings-gen.py --dry-run   # plan, no API calls
+python3 scripts/landing/landings-gen.py             # generate what is missing
+python3 scripts/landing/landings-avif.py            # AVIF + manifest
+python3 scripts/landing/test_landings.py            # offline logic checks
+```
+
+It is a copy-in tool with its own dependencies (Pillow, optional vtracer) and
+an image-model key; the skills never invoke it automatically. Copy-in,
+configuration and the output contract are in
+[`scripts/landing/README.md`](scripts/landing/README.md).
+
 ## What it does not do
 
 - The skills contain instructions and reference text only. They make no
@@ -255,6 +279,8 @@ so the async path is the query cache and the data path is browser storage plus H
   `vitest` on your project; without one, they work from the code alone.
 - The lint config is a copy-in unit, not a dependency. It does not install
   itself, and it does not weaken an existing config you merge it into.
+- The landing pipeline is a hand-run tool, not an agent action: it needs an
+  image-model key and is deliberately outside every build and CI gate.
 
 ## Repository layout
 
@@ -267,11 +293,13 @@ skills/
                           architecture, strict TypeScript)
   react-review/           SKILL.md (report format, ranking, waived gates)
   react-port/             SKILL.md (Vue/Svelte/Angular/jQuery/class → React)
+  landing-assets/         SKILL.md (brand art: backgrounds, cards, icons, OG)
 lints/
   eslint.config.mjs       the drop-in
   check/                  the violation harness + byte-identical config
 scripts/
   check-skill.py          frontmatter, links, evals, manifests
+  landing/                hand-run brand-art pipeline (Python) + landings.toml
   check-lints.sh          every pinned rule fires
   check-examples.py       TypeScript blocks compile
   examples.json           the ledger of deliberately skipped blocks

@@ -14,3 +14,5 @@ CLAUDE.local.md
 graphify-out/
 *.pyc
 *.pyo
+.venv/
+public/assets/landings/

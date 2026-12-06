@@ -25,6 +25,7 @@ MARKER_RE = re.compile(r"^// expect:([\w@./-]+(?:\s*,\s*[\w@./-]+)*)\s*$")
 EXPLICIT_RULES = frozenset({
     "no-console",
     "no-restricted-imports",
+    "no-restricted-syntax",
     "@typescript-eslint/ban-ts-comment",
     "@typescript-eslint/no-floating-promises",
     "@typescript-eslint/no-misused-promises",
@@ -107,6 +108,14 @@ class HarnessCoverage(unittest.TestCase):
 
     def test_the_io_wall_is_among_the_pinned_rules(self):
         self.assertIn("no-restricted-imports", EXPLICIT_RULES)
+
+    def test_declarative_chart_and_color_guards_are_pinned(self):
+        text = DROP_IN.read_text(encoding="utf-8")
+        self.assertIn("d3-selection", text)
+        self.assertIn("d3-axis", text)
+        self.assertIn("d3-transition", text)
+        self.assertIn("getComputedStyle", text)
+        self.assertIn("rgb|rgba|hsl|hsla", text)
 
 
 class GateScript(unittest.TestCase):

@@ -4,7 +4,34 @@ All notable changes to this project are listed here. Versions follow
 [Semantic Versioning](https://semver.org/), and the version lives in
 `.claude-plugin/plugin.json`.
 
+## [0.2.1] - 2026-12-06
+
+### Added
+- `scripts/landing/`: a generic, hand-run brand-asset pipeline (backgrounds,
+  card key-art, icons, SVG diagrams, AVIF, OG images, favicon ladder) with a
+  `landings.toml` brand/page manifest, a generated `manifest.json` contract and
+  offline logic tests. Copy it into a frontend project; it is never a build or
+  CI step.
+- `skills/landing-assets`: how to inventory a landing, write the prompts,
+  generate, and wire the manifest into `SmartImage` / `Backdrop` / `CardImage`.
+- Contract tests for the pipeline and its `-vN` naming rule.
+
 ## [Unreleased]
+
+- Added the deino-driven declarative chart model and its guards: React renders
+  SVG and d3 is math-only (`d3-selection`/`d3-axis`/`d3-transition` banned in
+  views), `getComputedStyle` reads banned in views, and the hex rule extended
+  to `rgb()`/`hsl()` and SVG `fill`/`stroke` literals. New examples
+  (`chart-empty-and-table`, `theme-tokens`) and sharpened `d3-chart`,
+  `pagination` (windowed chips + `aria-current`), and `landing-assets` (baked
+  scrim + dissolve/hover).
+
+- Aligned the skills and lints with `PLAYBOOK_FRONTEND` v2: per-page
+  `{page}_{lang}.json` i18n, the brand manifest/tokens/isotype contract, D3
+  lifecycle, Motion, accessible modals, image CLS, pagination/URL sync, and a
+  `no-restricted-syntax` lint that rejects hardcoded hex colors in Views and
+  components. Added six worked examples (`landing-assets`, `d3-chart`,
+  `accessible-modal`, `pagination`, `per-page-i18n`, `smart-image`).
 
 - Added [`beautiful-devops`](https://github.com/Facta-Dev/beautiful-devops) as the fifteenth implementation; the series now reads fifteen implementations in the README and routing rule. The kit count stays thirteen.
 
@@ -47,4 +74,5 @@ All notable changes to this project are listed here. Versions follow
   import-boundary gate must ban package subpaths (`^pkg(\/|$)` in custom
   gates).
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.0...v0.2.1

@@ -8,8 +8,13 @@ output:
   walls (the View never imports the SDK; the ViewModel never imports
   `react-dom`, `react-native`, `chrome` or the router; the SDK never imports
   `react`), hooks rules (`rules-of-hooks`, `exhaustive-deps`), the
-  accessibility basics (`alt-text`, `anchor-is-valid`), promise discipline,
-  and the silencing requirements (`ban-ts-comment`, eslint-comments).
+  accessibility basics (`alt-text`, `anchor-is-valid`), the no-hardcoded-color
+  guard (`no-restricted-syntax` over views/components, rejecting hex literals
+  and `rgb()`/`hsl()` calls in favor of the brand/tokens layer, plus
+  `getComputedStyle` reads in a View), the declarative-chart guard
+  (`no-restricted-imports` banning `d3-selection`/`d3-axis`/`d3-transition` in
+  views), promise discipline, and the silencing requirements (`ban-ts-comment`,
+  eslint-comments).
   Everything else rides the typescript-eslint `strictTypeChecked` +
   `stylisticTypeChecked` presets. Adjust the layer globs when your project
   renames its folders, never the rule.

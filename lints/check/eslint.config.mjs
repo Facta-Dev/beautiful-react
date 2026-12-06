@@ -29,6 +29,11 @@ const VIEW_PATTERNS = [
     message:
       "The View never imports the SDK: call a ViewModel command and render its state — see the 'Architecture contract' in react-best-practices.",
   },
+  {
+    group: ["d3-selection", "d3-axis", "d3-transition"],
+    message:
+      "Charts are declarative: React renders the SVG and d3 is for the MATH only (scales, shape generators, ticks). No d3-selection / d3-axis / d3-transition in a View (PLAYBOOK_FRONTEND §6.2, §7.3).",
+  },
 ];
 
 // The ViewModel holds presentation logic. Platform rendering modules enter
@@ -140,6 +145,40 @@ export default tseslint.config(
     files: ["src/sdk/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": ["error", { patterns: SDK_PATTERNS }],
+    },
+  },
+  {
+    // Brand colors come from the brand/tokens layer, never as literals in a
+    // View or component (PLAYBOOK_FRONTEND §2, §8).
+    files: [
+      "src/**/views/**/*.{ts,tsx}",
+      "src/**/components/**/*.{ts,tsx}",
+      "src/app/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/^#[0-9a-fA-F]{3,8}$/]",
+          message:
+            "Hardcoded hex color: read it from the brand/tokens layer (--color-*, chart palette, BrandIsotype) instead (PLAYBOOK_FRONTEND §2, §8).",
+        },
+        {
+          selector: "CallExpression[callee.name=/^(rgb|rgba|hsl|hsla)$/]",
+          message:
+            "Hardcoded color function: read it from the brand/tokens layer instead (PLAYBOOK_FRONTEND §2, §8).",
+        },
+        {
+          selector: "CallExpression[callee.name=/^getComputedStyle$/]",
+          message:
+            "Do not read the computed style in a View; measure with a ref (getBoundingClientRect / ResizeObserver) and style from tokens.",
+        },
+        {
+          selector: "CallExpression[callee.property.name=/^getComputedStyle$/]",
+          message:
+            "Do not read the computed style in a View; measure with a ref (getBoundingClientRect / ResizeObserver) and style from tokens.",
+        },
+      ],
     },
   },
 );

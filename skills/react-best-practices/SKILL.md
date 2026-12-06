@@ -321,6 +321,72 @@ ranks it above every other finding.
 - The `lints/` config is the machine-checkable half of this skill. When this
   skill and the config disagree, the config wins and this file is fixed.
 
+## 14. Landing, brand, data and motion (PLAYBOOK_FRONTEND v2)
+
+Terse pointers to the frontend playbook; the playbook is the source, this is
+the runnable summary. Cite the section rather than restating it.
+
+- **Per-page i18n** (`{page}_{lang}.json`): each page of `landings`, `auth`,
+  `user`, `admin` and each module ships its own `{page}_{lang}.json`; a
+  `page-loader` resolves `{domain,module,page}` with a `defaultLang` fallback
+  and caches by `(namespace,page,lang)`; ViewModels emit keys, Views resolve
+  them through `usePageTranslation` (PLAYBOOK_FRONTEND §5).
+- **Brand manifest, tokens, isotype** (PLAYBOOK_FRONTEND §2): colors, the
+  `charts.palette`, and the isotype come from the project's brand config,
+  never from hardcoded hex or a static logo in a business component. Inject
+  CSS variables (`--color-brand-*`, `--color-surface`, `--color-chart-1..8`)
+  and render `<BrandIsotype variant size />` with an internationalized
+  `aria-label`.
+- **D3 lifecycle** (PLAYBOOK_FRONTEND §6.2, §7.3): React renders the SVG
+  declaratively; d3 is for the MATH only (`scaleBand`, `scaleLinear`, shape
+  generators, `ticks`). Never `d3-selection` / `d3-axis` / `d3-transition` —
+  imperative SVG mutation is a review finding. Read the brand `charts.palette`
+  / CSS vars, and pair the SVG with a `ChartTooltip`, a `ChartEmpty` state,
+  and an `sr-only` `ChartDataTable` (`role="img"` + `aria-label` + a data
+  alternative).
+- **Motion** (PLAYBOOK_FRONTEND §6.5): wrap in `<MotionConfig
+  reducedMotion="user">`; use `AnimatePresence` for mount/unmount; animate only
+  `transform`/`opacity`; never animate layout properties over large lists.
+- **Images and CLS** (PLAYBOOK_FRONTEND §6.1): serve AVIF/WebP via `<picture>`
+  with a PNG/JPG/SVG fallback, reserve `width`/`height` or aspect-ratio,
+  `loading="lazy" decoding="async"` below the fold, and give a `SmartImage`
+  fallback on error. Decorative art is `alt=""`.
+- **Pagination and URL sync** (PLAYBOOK_FRONTEND §6.3): cursor/keyset vs
+  offset/page are explicit SDK/ViewModel shapes; page, pageSize, sortBy,
+  sortDir and filters sync to URL `searchParams`; `PaginationBar` shows the
+  visible range and disables controls while `isLoading`/`isFetching`.
+- **Accessible modals** (PLAYBOOK_FRONTEND §6.4): trap focus, restore it to the
+  trigger on close, close on `Escape` and backdrop, bind
+  `aria-labelledby`/`aria-describedby` from `{page}_{lang}.json`; a
+  ViewModel/`ModalService` decides when it opens and receives the typed result.
+- **Landing assets** (PLAYBOOK_FRONTEND §2, §6.1): generated
+  backgrounds/cards/icons/OG come from a brand-driven manifest with `-vN`
+  versioning in the filename (the filesystem is the cache), emitted as
+  AVIF/WebP, and are decorative (`alt=""`).
+- **Tests** (PLAYBOOK_FRONTEND §9-§10): `tests/_platform/` for architecture,
+  i18n, brand, a11y and perf; `unit/`, `integration/`, `contract/`, `e2e/`
+  per domain (`landings`, `auth`, `user`, `admin`).
+
+## 15. Theme tokens, SDK validation, RBAC and state trichotomy
+
+- **Theme tokens** (PLAYBOOK_FRONTEND §2): radius, motion, elevation, focus
+  ring (WCAG 2.4.11), typography and status colors are declared once in
+  `:root` as CSS variables; components reference the variables, never literal
+  values. The focus ring must read >= 3:1 against the unfocused state.
+- **Landing scrim** (PLAYBOOK_FRONTEND §2, §6.1): generated hero/section art
+  sits under a baked gradient scrim so copy keeps contrast; card art dissolves
+  into its bottom edge and lifts on hover.
+- **SDK response validation** (PLAYBOOK_FRONTEND §7.2): never cast a transport
+  body with `as T`; validate the shape with a type guard and return a typed
+  contract error on mismatch. A bad payload is a `server` error, not a crash.
+- **RBAC explicit matrix** (PLAYBOOK_FRONTEND §7, §8): permissions are an
+  explicit `resource:action` matrix checked server-side; the UI may hide an
+  action with `can()`, but it never decides access.
+- **Empty vs error vs skeleton** (PLAYBOOK_FRONTEND §7.1): empty and error are
+  distinct states. Error renders `role="alert"` + a Retry action; empty is a
+  quiet "no rows yet". Skeletons are `aria-hidden` and sized to the page so
+  there is no layout shift on load.
+
 ## Sources
 
 - `references/react-19.md` — the React 19 API digest: Actions,
