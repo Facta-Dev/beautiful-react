@@ -18,6 +18,14 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+- Added the product-sheet modal and premium-landing contract: a bottom sheet on
+  Motion + the focus-trap primitive with a native 10:4 `im-modal-<key>-v1` hero
+  (never the 3:2 card art CSS-cropped), hook -> value -> proof copy order, and
+  Close/View more/Buy semantics. New `examples/product-sheet.md`, a sheet-hero
+  row + product-sheet bullets in the `landing-assets` skill, and
+  `tests/contracts/test_product_sheet.py` (rel noopener, 10:4 aspect, card-key
+  to modal-key parity).
+
 - Added the deino-driven declarative chart model and its guards: React renders
   SVG and d3 is math-only (`d3-selection`/`d3-axis`/`d3-transition` banned in
   views), `getComputedStyle` reads banned in views, and the hex rule extended
@@ -74,5 +82,5 @@ All notable changes to this project are listed here. Versions follow
   import-boundary gate must ban package subpaths (`^pkg(\/|$)` in custom
   gates).
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.0...HEAD
 [0.2.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.0...v0.2.1

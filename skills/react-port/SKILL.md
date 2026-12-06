@@ -142,6 +142,10 @@ written, with the same observable behavior and the same tests proving it.
   it deliberately, with the test that proves the new behavior, and say so.
 - **Do not drop accessibility.** If the source was a clickable `div`, the
   port is a `<button>`, not a mechanical copy of the markup.
+- **Do not port a premium landing wholesale.** Map the structure to plain CSS
+  variables and the kit's own focus trap + `SmartImage`; do NOT port product
+  copy, contact channels, sheet libraries, Tailwind/i18next configs, or
+  deck/webinar product content — those are product data, not structure.
 
 ## 6. Cross-skill contract
 

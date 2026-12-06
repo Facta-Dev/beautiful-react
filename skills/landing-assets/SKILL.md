@@ -72,6 +72,7 @@ path strings.
 | --- | --- | --- |
 | Background | `web/<name>/bg.webp` (+ `.avif`) | 16:9, decorative |
 | Card key-art | `images/<page>/im-<name>.webp` | 3:2, meaningful alt |
+| Sheet hero | `images/<page>/im-modal-<key>-v1.webp` (+ `.avif`) | 1200x480, 10:4, wide full-bleed centered subject |
 | Icon | `icons/<page>/ic-<name>.png` | transparent, 128px |
 | Diagram | `svg/<page>/sv-<name>.svg` | vector, composed |
 | Social | `og-<slug>.jpg` | 1200x630 |
@@ -81,3 +82,13 @@ The scripts, dependencies and copy-in instructions live in
 `scripts/landing/README.md`. The React rules for consuming the output
 (manifest, AVIF/WebP, alt, CLS, brand tokens) are in `react-best-practices`
 section 14 and `examples/landing-assets.md`.
+
+### Product sheet contract
+
+- The sheet is `max-width: 40rem`, built on Motion + the focus-trap primitive,
+  never a sheet library.
+- The hero is a native 10:4 `im-modal-<key>-v1` (1200x480), full-bleed outside
+  the padded content; the 3:2 card art is never CSS-cropped to 10:4.
+- Copy order: hook -> value -> proof, `description` fallback; Close always,
+  View more when `href` (`target="_blank" rel="noopener noreferrer"`), Buy only
+  when `contact` is passed.

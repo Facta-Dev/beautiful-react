@@ -89,3 +89,19 @@ export function CardImage({ page, name }: { page: string; name: string }) {
   );
 }
 ```
+
+```tsx
+// ModalHero.tsx — the product sheet's full-bleed 10:4 banner. Native 1200x480
+// art (im-modal-<key>-v1), never the 3:2 card art CSS-cropped to 10:4.
+export function ModalHero({ page, key }: { page: string; key: string }) {
+  return (
+    <img
+      src={`/assets/images/${page}/im-modal-${key}-v1.webp`}
+      alt=""
+      width={1200}
+      height={480}
+      className="aspect-[10/4] w-full object-cover"
+    />
+  );
+}
+```

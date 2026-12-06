@@ -96,6 +96,17 @@ feature copies.
   Prev/Next disabled during fetch).
 - A **screen that collapses empty and error into one state**: error must render
   `role="alert"` + a Retry action; empty is a distinct "no rows yet" message.
+- A **bottom sheet without focus trap, focus restore, `Escape`, reduced-motion
+  respect, or `aria-labelledby`** (PLAYBOOK_FRONTEND §6.4).
+- A **3:2 card art cropped as a 10:4 sheet banner** instead of a dedicated
+  `im-modal-<key>-v1` hero (PLAYBOOK_FRONTEND §6.1).
+- A **hardcoded contact address or brand color in a sheet** instead of a token
+  / `contact` prop (PLAYBOOK_FRONTEND §2).
+- An **external CTA missing `rel="noopener noreferrer"`** on `target="_blank"`.
+- A **landing card image with a missing or wrong `alt`** (PLAYBOOK_FRONTEND
+  §6.1).
+- A **landing section without a scrim** over its backdrop, so copy loses
+  contrast (PLAYBOOK_FRONTEND §6.1).
 
 ### Correctness and state
 

@@ -387,6 +387,26 @@ the runnable summary. Cite the section rather than restating it.
   quiet "no rows yet". Skeletons are `aria-hidden` and sized to the page so
   there is no layout shift on load.
 
+## 16. Product sheets and premium landings
+
+- **Bottom sheet** (PLAYBOOK_FRONTEND §6.4): `max-width: 40rem` centered, built
+  on Motion + the existing focus-trap primitive, never a sheet library.
+  `role="dialog"` + `aria-labelledby`; Close always, View more when `href` is
+  set (`target="_blank" rel="noopener noreferrer"`), Buy only when `contact` is
+  passed.
+- **Sheet hero** (PLAYBOOK_FRONTEND §2, §6.1): a full-bleed native 10:4 banner
+  (1200x480) sits OUTSIDE the padded content; generate a dedicated
+  `im-modal-<key>-v1` hero for the sheet, distinct from the 3:2 card art
+  (never CSS-crop the 3:2 art to 10:4).
+- **Copy order** (PLAYBOOK_FRONTEND §5): hook -> value -> proof, with the card
+  `description`/`tagline` as fallback only when hook/value are absent.
+- **Landing section recipe** (PLAYBOOK_FRONTEND §2, §6.1): eyebrow -> serif
+  headline with an accent italic span -> deck -> content grid -> CTA, over a
+  scrimmed backdrop.
+- **Card key-art** (PLAYBOOK_FRONTEND §6.1, §6.5): dissolves into its bottom
+  edge and lifts on hover, honoring `prefers-reduced-motion`. Every
+  radius/motion/elevation/focus value is a token, never a literal.
+
 ## Sources
 
 - `references/react-19.md` — the React 19 API digest: Actions,
