@@ -271,6 +271,15 @@ an image-model key; the skills never invoke it automatically. Copy-in,
 configuration and the output contract are in
 [`scripts/landing/README.md`](scripts/landing/README.md).
 
+## Deploy
+
+The app this pack produces is deployed by
+[beautiful-devops-frontend](https://github.com/Facta-Dev/beautiful-devops-frontend):
+build once (`npm ci && npm run build` -> `dist/` with hashed assets), then that
+pack seals the tree, renders `config.json` per environment, applies the cache
+and security headers, probes and rolls back. Never rebuild per environment; the
+handoff is defined in `PLAYBOOK_DEVOPS_FRONTEND.md` section 3.3.
+
 ## What it does not do
 
 - The skills contain instructions and reference text only. They make no

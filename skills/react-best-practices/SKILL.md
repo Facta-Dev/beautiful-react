@@ -407,6 +407,12 @@ the runnable summary. Cite the section rather than restating it.
   edge and lifts on hover, honoring `prefers-reduced-motion`. Every
   radius/motion/elevation/focus value is a token, never a literal.
 
+- **Deployment handoff.** The app build is environment-agnostic: `dist/` with
+  content-hashed assets. Deployment (runtime `config.json`, edge headers, the
+  seal, rollout and rollback) belongs to the deploy contract - see
+  `beautiful-devops-frontend` and `PLAYBOOK_DEVOPS_FRONTEND.md` section 3.3. A
+  per-environment rebuild is a finding.
+
 ## Sources
 
 - `references/react-19.md` — the React 19 API digest: Actions,

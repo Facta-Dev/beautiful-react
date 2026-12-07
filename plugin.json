@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "beautiful-react",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Write, review, port, and enforce idiomatic React 19 + TypeScript: three skills distilled from the React 19 documentation, the React patterns handbook, the TypeScript strict handbook, and the facta frontend handbook, a landing-asset generation pipeline (brand-driven backgrounds, cards, icons, OG, AVIF), plus a drop-in eslint config covering PLAYBOOK_FRONTEND v2 (brand tokens and isotype, per-page i18n, D3, Motion, accessible modals, image CLS, pagination).",
   "author": {
     "name": "Facta-Dev",
