@@ -16,6 +16,14 @@ All notable changes to this project are listed here. Versions follow
   generate, and wire the manifest into `SmartImage` / `Backdrop` / `CardImage`.
 - Contract tests for the pipeline and its `-vN` naming rule.
 
+## [0.3.1] - 2026-12-06
+
+### Added
+- `.claude/`: path-scoped frontend/landing/URL/security rules, the
+  landing-reviewer and react-performance-reviewer agents, and the
+  premium-landing skill + command, adapted to this pack's React 19 + Vite 7
+  implementation. No plugin-component skills were copied.
+
 ## [Unreleased]
 
 - Added the product-sheet modal and premium-landing contract: a bottom sheet on
