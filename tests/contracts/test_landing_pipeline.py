@@ -28,6 +28,7 @@ class TestLandingPipeline(unittest.TestCase):
             "landings-images.py",
             "landings-icons.py",
             "landings-avif.py",
+            "landings-optimize.py",
             "landings-svg.py",
             "gen-brand-icons.py",
             "og-share-images.py",

@@ -54,6 +54,7 @@ with the standard library alone.
 python3 scripts/landing/landings-gen.py --dry-run   # plan only, spends nothing
 python3 scripts/landing/landings-gen.py             # generate missing assets
 python3 scripts/landing/landings-avif.py            # AVIF sidecars + manifest
+python3 scripts/landing/landings-optimize.py        # recompress in place (pre-deploy)
 python3 scripts/landing/test_landings.py            # offline logic checks
 ```
 

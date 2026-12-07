@@ -24,6 +24,12 @@ All notable changes to this project are listed here. Versions follow
   premium-landing skill + command, adapted to this pack's React 19 + Vite 7
   implementation. No plugin-component skills were copied.
 
+## [0.3.2] - 2026-12-06
+
+### Added
+- `scripts/landing/landings-optimize.py`: idempotent pre-deploy recompression
+  (bands q35, cards q65, heroes untouched) in the landing pipeline.
+
 ## [Unreleased]
 
 - Added the product-sheet modal and premium-landing contract: a bottom sheet on
@@ -90,6 +96,7 @@ All notable changes to this project are listed here. Versions follow
   import-boundary gate must ban package subpaths (`^pkg(\/|$)` in custom
   gates).
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.0...v0.3.1
 [0.2.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.0...v0.2.1
