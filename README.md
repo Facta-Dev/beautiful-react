@@ -230,25 +230,28 @@ same files. Every rule in the config is proven, not assumed.
 
 ## Architecture diagrams
 
-The repository ships eight Archify diagrams under `docs/architecture/`, each one a
-standalone HTML page you can open, zoom and read in a browser. The index, with the source
-JSON for every diagram, is in
+The repository ships eight Archify diagrams under `docs/architecture/`. Each diagram is a
+standalone HTML page you can open, zoom and read in a browser, and each is exported next to
+it as a self-contained `.svg` for dropping into issues, docs and PRs. The index, with the
+source JSON and every HTML and SVG, is in
 [`docs/architecture/README.md`](docs/architecture/README.md).
 
-| Diagram | What it shows |
-|---|---|
-| [c4-containers](docs/architecture/c4-containers.html) | The delivery mechanism and the application it produces |
-| [services-slices](docs/architecture/services-slices.architecture.html) | The module topology and the lint walls between the layers |
-| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | The credential algorithm, from the mounted View to the authorized request |
-| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | The async path: the query cache, its retries and the optimistic rollback |
-| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | One request end to end, and the single screen state it produces |
-| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | The async path in time, from a cache miss to a retried mutation |
-| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | Where the data goes: browser storage, the client cache and the Backend API |
-| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | The runtime states of a screen, and the endings |
+<p align="center"><img src="docs/architecture/c4-containers.svg" alt="C4 container diagram of beautiful-react: the agent runtime delivers three agent skills, an ESLint 9 flat config and CI gates, which shape a React app of Views and ViewModels over a shared SDK that reaches browser storage and the Backend API through injected ports, with lint walls between the layers." width="92%"></p>
+
+| Diagram | What it shows | SVG |
+|---|---|---|
+| [c4-containers](docs/architecture/c4-containers.html) | The delivery mechanism and the application it produces | [svg](docs/architecture/c4-containers.svg) |
+| [services-slices](docs/architecture/services-slices.architecture.html) | The module topology and the lint walls between the layers | [svg](docs/architecture/services-slices.architecture.svg) |
+| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | The credential algorithm, from the mounted View to the authorized request | [svg](docs/architecture/auth-algorithm.workflow.svg) |
+| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | The async path: the query cache, its retries and the optimistic rollback | [svg](docs/architecture/outbox-algorithm.workflow.svg) |
+| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | One request end to end, and the single screen state it produces | [svg](docs/architecture/auth-sequence.sequence.svg) |
+| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | The async path in time, from a cache miss to a retried mutation | [svg](docs/architecture/outbox-sequence.sequence.svg) |
+| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | Where the data goes: browser storage, the client cache and the Backend API | [svg](docs/architecture/database-dataflow.dataflow.svg) |
+| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | The runtime states of a screen, and the endings | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) |
 
 The diagrams are conceptual and source-backed: every component and edge traces to this
 README, to the frontend architecture reference and to the lint config. Two roles are
-adapted for a browser client — there is no client-side outbox and no client-side database,
+adapted for a browser client: there is no client-side outbox and no client-side database,
 so the async path is the query cache and the data path is browser storage plus HTTP.
 
 ## Landing assets
