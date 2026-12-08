@@ -201,7 +201,8 @@ def build_card(card: Card, fonts: dict) -> Image.Image:
         wm = Image.open(LOGOTYPE).convert("RGBA")
         wm_h = 40
         wm = wm.resize((int(wm.width * wm_h / wm.height), wm_h), Image.Resampling.LANCZOS)
-        canvas.alpha_composite(wm, (MARGIN_X, 40))
+        canvas = canvas.alpha_composite(wm, (MARGIN_X, 40))
+        draw = ImageDraw.Draw(canvas)
     else:
         _tracked_text(draw, (MARGIN_X, 48), wordmark_text, fonts["wordmark"], (*ACCENT["brand"], 235), tracking=1.5)
 

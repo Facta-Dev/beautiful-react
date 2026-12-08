@@ -42,6 +42,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from xml.sax.saxutils import escape as _xmlesc
 
 import vtracer
 from PIL import Image
@@ -56,6 +57,12 @@ from _landings import (
     generate,
     rgba,
 )
+
+
+def _esc(s: str) -> str:
+    """Escape text for SVG markup/attributes (quotes included, for double-quoted attrs)."""
+    return _xmlesc(s, {'"': "&quot;"})
+
 
 SVG = ASSETS / "svg"
 # OUTSIDE public/: this is a build cache, not an asset. Vite copies public/ verbatim
@@ -210,7 +217,7 @@ def standalone_glyph(paths: str, subject: str) -> str:
     """The cached glyph is a valid SVG on its own, so it can be opened and reviewed."""
     return (
         f'<svg viewBox="0 0 {TRACE_PX} {TRACE_PX}" xmlns="http://www.w3.org/2000/svg" '
-        f'role="img" aria-label="{subject}">'
+        f'role="img" aria-label="{_esc(subject)}">'
         f'<g fill="{D["brand"]}">{paths}</g></svg>\n'
     )
 
@@ -271,7 +278,7 @@ def render_label(node: Node) -> str:
     color = D["brand"] if node.live else D["roadmap"]
     return (
         f'<text x="{node.x:.2f}" y="{node.y + CHIP_R + LABEL_DY:.2f}" text-anchor="middle" '
-        f'font-family="{FONT}" font-size="{LABEL_PX}" font-weight="500" fill="{color}">{node.label}</text>'
+        f'font-family="{FONT}" font-size="{LABEL_PX}" font-weight="500" fill="{color}">{_esc(node.label)}</text>'
     )
 
 
@@ -285,7 +292,7 @@ def layer(name: str, body: str) -> str:
 
 
 def build_svg(hub_label: str, nodes: list[Node]) -> str:
-    aria = f"{hub_label} diagram: {len(nodes)} nodes orbiting {hub_label}"
+    aria = f"{_esc(hub_label)} diagram: {len(nodes)} nodes orbiting {_esc(hub_label)}"
     join = "\n      ".join
     orbit = f'<ellipse cx="{HUB_X}" cy="{HUB_Y}" rx="{ORBIT_RX}" ry="{ORBIT_RY}" fill="none" stroke="{D["orbit_ring"]}"/>'
     hub = (
@@ -293,7 +300,7 @@ def build_svg(hub_label: str, nodes: list[Node]) -> str:
         f'<rect x="{HUB_X - 52}" y="{HUB_Y - 22}" width="104" height="44" rx="22" '
         f'fill="{D["surface"]}" stroke="{D["brand_border"]}"/>'
         f'<text x="{HUB_X}" y="{HUB_Y + 6}" text-anchor="middle" font-family="{FONT}" '
-        f'font-size="20" font-weight="600" fill="{D["on_dark"]}">{hub_label}</text>'
+        f'font-size="20" font-weight="600" fill="{D["on_dark"]}">{_esc(hub_label)}</text>'
     )
     layers = "\n    ".join(
         [

@@ -202,7 +202,7 @@ def _prog() -> str:
 def find_api_key() -> str:
     # Vertex (gcloud multi-project or SA) wins over the Dev API — separate quota from
     # the (capped) free tier; gcloud reuses the existing user login.
-    if gcloud_token() or os.environ.get(VERTEX_SA_ENV, "").strip():
+    if (gcloud_token() and vertex_projects()) or os.environ.get(VERTEX_SA_ENV, "").strip():
         return "__VERTEX__"
     if key := os.environ.get("GEMINI_API_KEY", "").strip():
         return key

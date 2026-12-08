@@ -346,10 +346,13 @@ def find_tsc() -> Optional[List[str]]:
     if shutil.which("tsc"):
         return ["tsc"]
     if shutil.which("npx"):
-        probe = subprocess.run(
-            ["npx", "--yes", "-p", "typescript@^5", "tsc", "--version"],
-            capture_output=True, text=True, timeout=300,
-        )
+        try:
+            probe = subprocess.run(
+                ["npx", "--yes", "-p", "typescript@^5", "tsc", "--version"],
+                capture_output=True, text=True, timeout=300,
+            )
+        except subprocess.TimeoutExpired:
+            return None
         if probe.returncode == 0:
             return ["npx", "--yes", "-p", "typescript@^5", "tsc"]
     return None
