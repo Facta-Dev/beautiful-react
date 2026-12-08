@@ -38,6 +38,7 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+- Added an Open Code Review (`ocr`) pre-pass to the `review` skill: `ocr delegate preview|rule` selects the reviewable files and seeds the rule set, and a native `ocr review --model <tier>` pass can fold its line-level findings into the verdict.
 - Added the product-sheet modal and premium-landing contract: a bottom sheet on
   Motion + the focus-trap primitive with a native 10:4 `im-modal-<key>-v1` hero
   (never the 3:2 card art CSS-cropped), hook -> value -> proof copy order, and
