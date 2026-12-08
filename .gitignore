@@ -16,3 +16,4 @@ graphify-out/
 *.pyo
 .venv/
 public/assets/landings/
+.claude/.costs.json.*
