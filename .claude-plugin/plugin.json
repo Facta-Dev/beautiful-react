@@ -26,7 +26,7 @@
     "og-images"
   ],
   "skills": [
-    "landing-assets",
+    "./skills/landing-assets",
     "./skills/react-best-practices",
     "./skills/react-port",
     "./skills/react-review"

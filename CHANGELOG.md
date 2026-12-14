@@ -6,6 +6,15 @@ All notable changes to this project are listed here. Versions follow
 
 ## 2026-12-14
 
+### Added
+
+- Added `client/design-critique-reviewer` to the reviewer kit: a Facta-Dev
+  customization of the ei2
+  [`specialist-design`](https://facta.dev/products/ei2) design-methodology
+  audit mode (MIT), re-anchored to this pack's accessibility, token and
+  sheet contracts; provenance recorded in
+  `.claude/agents/client/CREDITS.md`.
+
 ### Changed
 - Updated the cross-repo registry to the twenty-one implementations:
   `beautiful-devops-cli`, `beautiful-devops-extension`, and
