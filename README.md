@@ -28,6 +28,10 @@ and any other agent that reads the Agent Skills format. Every rule in the
 lint config is proven to fire, and every JSX example is reviewed against the
 same contract the skills teach.
 
+### Changelog
+
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the sibling registry now reads twenty-one implementations (`beautiful-devops-cli`, `beautiful-devops-extension`, `beautiful-devops-mobile` joined the series).
+
 ## The playbooks
 
 These skills are the runnable, machine-checked enforcement of the

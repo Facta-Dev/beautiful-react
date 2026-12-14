@@ -4,6 +4,25 @@ All notable changes to this project are listed here. Versions follow
 [Semantic Versioning](https://semver.org/), and the version lives in
 `.claude-plugin/plugin.json`.
 
+## 2026-12-14
+
+### Changed
+- Updated the cross-repo registry to the twenty-one implementations:
+  `beautiful-devops-cli`, `beautiful-devops-extension`, and
+  `beautiful-devops-mobile` joined the Siblings list, and the 1:n counts in
+  `README.md` and `.claude/rules/playbooks.md` now read twenty-one. The kit
+  count and this pack's skill shape are unchanged.
+- Synced `scripts/hooks/cost-sync.sh` and `knowledge-sync.sh` to the canonical
+  playbook versions (cost-sync serializes its read-merge-write; knowledge-sync
+  uses a portable mkdir lock) and ignored the cost-sync sidecar files
+  (`.claude/.costs.json.lock` and the PID-unique temp file beside
+  `costs.json`) so the serialized writer never shows untracked noise.
+- Addressed the Open Code Review findings: keep the alpha-composited layer in
+  `og-share-images.py`, XML-escape SVG labels in `landings-svg.py`, prefer
+  Vertex only when an endpoint is configured, and degrade gracefully in
+  `check-examples.py` when the `tsc` probe times out.
+- Established the changelog convention: every change to this repository ships a dated entry here in the same change; README.md carries the synthesis and link.
+
 ## [0.2.1] - 2026-12-06
 
 ### Added
