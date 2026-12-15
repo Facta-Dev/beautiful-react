@@ -66,6 +66,11 @@ All notable changes to this project are listed here. Versions follow
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-14
+
+Released with this date's content: see the details below.
+
+
 - Added an Open Code Review (`ocr`) pre-pass to the `review` skill: `ocr delegate preview|rule` selects the reviewable files and seeds the rule set, and a native `ocr review --model <tier>` pass can fold its line-level findings into the verdict.
 - Added the product-sheet modal and premium-landing contract: a bottom sheet on
   Motion + the focus-trap primitive with a native 10:4 `im-modal-<key>-v1` hero
@@ -131,8 +136,9 @@ All notable changes to this project are listed here. Versions follow
   import-boundary gate must ban package subpaths (`^pkg(\/|$)` in custom
   gates).
 
-[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.3...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.4...HEAD
 [0.3.3]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.0...v0.3.1
 [0.2.1]: https://github.com/Facta-Dev/beautiful-react/compare/v0.2.0...v0.2.1
+[0.3.4]: https://github.com/Facta-Dev/beautiful-react/compare/v0.3.3...v0.3.4

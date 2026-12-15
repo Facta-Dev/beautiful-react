@@ -9,7 +9,8 @@
     {
       "name": "beautiful-react",
       "source": "./",
-      "description": "Skills that teach Claude to write, review, and port idiomatic React 19 + TypeScript, distilled from the React 19 documentation, the React patterns handbook, the TypeScript strict handbook, and the facta frontend handbook, plus a drop-in eslint config."
+      "description": "Skills that teach Claude to write, review, and port idiomatic React 19 + TypeScript, distilled from the React 19 documentation, the React patterns handbook, the TypeScript strict handbook, and the facta frontend handbook, plus a drop-in eslint config.",
+      "version": "0.3.4"
     }
   ]
 }
